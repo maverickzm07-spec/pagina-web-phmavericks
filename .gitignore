@@ -1,0 +1,20 @@
+# Servidor de desarrollo local
+server.js
+
+# Backups locales (van al VPS, no al repo)
+*_BACKUP.html
+*.tar.gz
+*.zip
+*.bak
+
+# Secretos
+.env
+.env.*
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code local
+.claude/
