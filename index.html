@@ -584,6 +584,208 @@
       .topbar-inner { min-height: 70px; }
     }
   </style>
+
+  <!-- ===== ESTILOS DEL ANUNCIO PROMOCIONAL PHM ===== -->
+  <style>
+    .phm-promo-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.80);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .phm-promo-overlay.phm-promo-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .phm-promo-modal {
+      position: relative;
+      width: min(920px, 100%);
+      max-height: min(88vh, 660px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: #0a0a0a;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      transform: translateY(26px) scale(0.975);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    .phm-promo-overlay.phm-promo-open .phm-promo-modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Columna izquierda: contenido */
+    .phm-promo-content {
+      padding: 46px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .phm-promo-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: #ff4d4d;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .phm-promo-title {
+      margin: 0 0 18px;
+      font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .phm-promo-desc {
+      margin: 0 0 14px;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+    .phm-promo-note {
+      margin: 0 0 26px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+    .phm-promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #a30000, #6d0000);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 34px rgba(139, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .phm-promo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(139, 0, 0, 0.5);
+    }
+    .phm-promo-btn:focus-visible {
+      outline: 2px solid #ff4d4d;
+      outline-offset: 3px;
+    }
+    .phm-promo-legal {
+      margin: 22px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.40);
+      letter-spacing: 0.02em;
+    }
+
+    /* Columna derecha: imagen */
+    .phm-promo-media {
+      position: relative;
+      min-height: 100%;
+      background: #000000;
+    }
+    .phm-promo-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .phm-promo-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.25) 45%, rgba(0, 0, 0, 0.40) 100%);
+    }
+    .phm-promo-media-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Botón cerrar (X) */
+    .phm-promo-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .phm-promo-close:hover {
+      background: rgba(139, 0, 0, 0.85);
+      transform: rotate(90deg);
+    }
+    .phm-promo-close:focus-visible {
+      outline: 2px solid #ff4d4d;
+      outline-offset: 2px;
+    }
+
+    /* ---- Versión móvil: una sola columna, imagen arriba ---- */
+    @media (max-width: 760px) {
+      .phm-promo-modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .phm-promo-media {
+        order: -1;
+        min-height: 190px;
+      }
+      .phm-promo-content {
+        padding: 30px 22px 34px;
+      }
+      .phm-promo-title {
+        font-size: clamp(1.55rem, 7vw, 2rem);
+      }
+      .phm-promo-btn {
+        width: 100%;
+        align-self: stretch;
+      }
+      .phm-promo-media-caption {
+        left: 18px;
+        right: 18px;
+        bottom: 16px;
+        font-size: 1rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="glow one"></div>
@@ -897,5 +1099,89 @@
       observer.observe(el);
     });
   </script>
+
+  <!-- ===== ANUNCIO PROMOCIONAL PHM (INICIO) ===== -->
+  <div class="phm-promo-overlay" id="phmPromoOverlay" role="dialog" aria-modal="true" aria-labelledby="phmPromoTitle" aria-hidden="true">
+    <div class="phm-promo-modal">
+      <button type="button" class="phm-promo-close" id="phmPromoClose" aria-label="Cerrar anuncio">&times;</button>
+
+      <!-- Columna izquierda: contenido -->
+      <div class="phm-promo-content">
+        <span class="phm-promo-eyebrow">PROMOCIONES PHMAVERICKS</span>
+        <h2 class="phm-promo-title" id="phmPromoTitle">RESERVA TU SESIÓN<br />CON LAS MEJORES PROMOCIONES</h2>
+        <p class="phm-promo-desc">Aprovecha nuestras promociones especiales y agenda una sesión profesional creada para destacar tu imagen, tu historia o tu marca.</p>
+        <p class="phm-promo-note">Consulta nuestras promociones disponibles directamente por WhatsApp.</p>
+        <a class="phm-promo-btn" id="phmPromoCta"
+           href="https://wa.me/593963289693?text=Hola%20PHMavericks,%20quiero%20conocer%20las%20promociones%20disponibles%20y%20reservar%20mi%20sesión."
+           target="_blank" rel="noopener noreferrer">VER PROMOCIONES Y RESERVAR →</a>
+        <p class="phm-promo-legal">Promociones sujetas a disponibilidad.</p>
+      </div>
+
+      <!-- Columna derecha: imagen -->
+      <div class="phm-promo-media">
+        <img src="assets/hero-main.jpg" alt="Sesión profesional PHMavericks" />
+        <p class="phm-promo-media-caption">Haz visible lo mejor de ti.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ===== CONFIGURACIÓN RÁPIDA ===== */
+      var PHM_PROMO_DELAY = 900; // milisegundos antes de mostrar el anuncio
+
+      var overlay = document.getElementById('phmPromoOverlay');
+      if (!overlay) return;
+      var closeBtn = document.getElementById('phmPromoClose');
+      var ctaBtn = document.getElementById('phmPromoCta');
+      var focusables = [closeBtn, ctaBtn];
+      var lastFocus = null;
+
+      // Mostrar solo una vez por sesión de navegación
+      if (sessionStorage.getItem('phmPromoSeen') === '1') return;
+
+      function openPromo() {
+        lastFocus = document.activeElement;
+        overlay.classList.add('phm-promo-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden'; // bloquear scroll del fondo
+        sessionStorage.setItem('phmPromoSeen', '1');
+        setTimeout(function () { closeBtn.focus(); }, 120);
+      }
+
+      function closePromo() {
+        overlay.classList.remove('phm-promo-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = ''; // restaurar scroll
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      // Cerrar con la X
+      closeBtn.addEventListener('click', closePromo);
+
+      // Cerrar al hacer clic fuera del recuadro (sobre el overlay)
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closePromo();
+      });
+
+      // Cerrar con la tecla Escape + trampa de foco (Tab) dentro del anuncio
+      document.addEventListener('keydown', function (e) {
+        if (!overlay.classList.contains('phm-promo-open')) return;
+        if (e.key === 'Escape') { closePromo(); return; }
+        if (e.key === 'Tab') {
+          var first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      // El botón abre WhatsApp en una pestaña nueva (target="_blank", no recarga) y cierra el anuncio
+      ctaBtn.addEventListener('click', function () { closePromo(); });
+
+      // Mostrar el anuncio tras el retraso configurado
+      window.setTimeout(openPromo, PHM_PROMO_DELAY);
+    })();
+  </script>
+  <!-- ===== ANUNCIO PROMOCIONAL PHM (FIN) ===== -->
 </body>
 </html>
